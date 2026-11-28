@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Área personal";
+    var esAdmin = User.IsInRole(Roles.Administrador);
+}
+
+<h1 class="h3 mb-3">Bienvenido, @User.Identity?.Name</h1>
+<p class="text-muted">Esta es su área personal. Solo es accesible con una sesión iniciada.</p>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <h5 class="card-title">Mi perfil</h5>
+            <p class="card-text small text-muted">Consulte sus datos y cambie su contraseña.</p>
+            <a class="btn btn-outline-primary btn-sm" asp-controller="Perfil" asp-action="Index">Ver perfil</a>
+        </div></div>
+    </div>
+    @if (esAdmin)
+    {
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-warning"><div class="card-body">
+                <h5 class="card-title">Administración</h5>
+                <p class="card-text small text-muted">Liste usuarios, cambie roles y habilite o deshabilite cuentas.</p>
+                <a class="btn btn-warning btn-sm" asp-controller="Admin" asp-action="Usuarios">Administrar usuarios</a>
+            </div></div>
+        </div>
+    }
+    else
+    {
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm"><div class="card-body">
+                <h5 class="card-title">Mis mantenimientos</h5>
+                <p class="card-text small text-muted">Aquí se integraría el historial de mantenimientos del vehículo (fuera del alcance de AA01).</p>
+            </div></div>
+        </div>
+    }
+</div>

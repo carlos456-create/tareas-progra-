@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AutoTaller</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-primary-subtle-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">🔧 AutoTaller</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Mostrar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav me-auto">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="AreaPersonal" asp-action="Index">Área personal</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Perfil" asp-action="Index">Mi perfil</a></li>
+                            @* Ocultar el enlace es solo comodidad visual; la protección real es [Authorize(Roles)] en el servidor. *@
+                            @if (User.IsInRole(Roles.Administrador))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Usuarios">Administrar usuarios</a></li>
+                            }
+                        }
+                    </ul>
+                    <ul class="navbar-nav align-items-md-center">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text me-3 small">
+                                    @User.Identity.Name
+                                    <span class="badge @(User.IsInRole(Roles.Administrador) ? "text-bg-warning" : "text-bg-light") ms-1">
+                                        @(User.IsInRole(Roles.Administrador) ? Roles.Administrador : Roles.Cliente)
+                                    </span>
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a></li>
+                            <li class="nav-item"><a class="btn btn-light btn-sm ms-md-2" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-5">
+            <partial name="_Alertas" />
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-white">
+        <div class="container small">
+            &copy; 2026 AutoTaller · Módulo de autenticación y seguridad (AA01 – Programación Web I)
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

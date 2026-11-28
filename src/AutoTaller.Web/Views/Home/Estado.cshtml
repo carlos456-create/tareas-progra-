@@ -1,0 +1,18 @@
+@{
+    var codigo = ViewData["Codigo"] as int? ?? 0;
+    var (titulo, mensaje) = codigo switch
+    {
+        404 => ("Página no encontrada", "La dirección solicitada no existe."),
+        429 => ("Demasiados intentos", "Ha realizado demasiadas solicitudes en poco tiempo. Espere un minuto e intente de nuevo."),
+        403 => ("Acceso denegado", "No tiene permisos para acceder a este recurso."),
+        _ => ("Error", "No se pudo procesar la solicitud.")
+    };
+    ViewData["Title"] = titulo;
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5">@codigo</h1>
+    <h2>@titulo</h2>
+    <p class="lead text-muted">@mensaje</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Volver al inicio</a>
+</div>

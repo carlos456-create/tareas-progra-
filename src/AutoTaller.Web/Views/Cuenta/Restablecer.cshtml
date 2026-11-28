@@ -1,0 +1,33 @@
+@model RestablecerContrasenaViewModel
+@{
+    ViewData["Title"] = "Nueva contraseña";
+}
+
+<div class="card shadow-sm tarjeta-form">
+    <div class="card-body p-4">
+        <h1 class="h4 mb-4">Crear nueva contraseña</h1>
+
+        <form asp-action="Restablecer" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger small" role="alert"></div>
+            <input type="hidden" asp-for="UserId" />
+            <input type="hidden" asp-for="Token" />
+
+            <div class="mb-3">
+                <label asp-for="NuevaContrasena" class="form-label"></label>
+                <input asp-for="NuevaContrasena" class="form-control" autocomplete="new-password" autofocus />
+                <div class="form-text">Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</div>
+                <span asp-validation-for="NuevaContrasena" class="text-danger small"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="ConfirmarContrasena" class="form-label"></label>
+                <input asp-for="ConfirmarContrasena" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmarContrasena" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Guardar contraseña</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

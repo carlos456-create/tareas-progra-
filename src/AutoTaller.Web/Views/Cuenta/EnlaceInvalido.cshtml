@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Enlace no válido";
+}
+
+<div class="card shadow-sm tarjeta-form border-danger">
+    <div class="card-body p-4 text-center">
+        <h1 class="h4 text-danger">Enlace no válido</h1>
+        <p class="text-muted">
+            El enlace de recuperación no es válido, ya fue utilizado o ha vencido.
+            Por seguridad, cada enlace solo puede usarse una vez y vence a los 30 minutos.
+        </p>
+        <a class="btn btn-primary" asp-action="OlvideContrasena">Solicitar un nuevo enlace</a>
+    </div>
+</div>

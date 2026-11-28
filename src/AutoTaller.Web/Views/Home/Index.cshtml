@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <h1 class="display-6 fw-bold">Sistema de Mantenimiento Automotriz</h1>
+    <p class="col-md-9 fs-5 text-muted">
+        Módulo de identidad del taller: registro de clientes, inicio de sesión seguro,
+        recuperación de cuenta por correo electrónico y control de acceso por roles.
+    </p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="AreaPersonal" asp-action="Index">Ir a mi área personal</a>
+    }
+    else
+    {
+        <a class="btn btn-primary btn-lg me-2" asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a>
+        <a class="btn btn-outline-primary btn-lg" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <h5 class="card-title">Contraseñas protegidas</h5>
+            <p class="card-text small text-muted">Se guardan con PBKDF2 + sal (PasswordHasher de ASP.NET Core Identity). Nunca en texto legible.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <h5 class="card-title">Recuperación por correo</h5>
+            <p class="card-text small text-muted">Enlace con token de un solo uso que vence en 30 minutos, enviado a su buzón real.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <h5 class="card-title">Acceso por roles</h5>
+            <p class="card-text small text-muted">Cliente y Administrador. Las páginas administrativas se protegen en el servidor.</p>
+        </div></div>
+    </div>
+</div>

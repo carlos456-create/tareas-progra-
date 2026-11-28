@@ -1,0 +1,21 @@
+@model PerfilUsuario
+@{
+    ViewData["Title"] = "Mi perfil";
+}
+
+<div class="card shadow-sm tarjeta-form">
+    <div class="card-body p-4">
+        <h1 class="h4 mb-4">Mi perfil</h1>
+        <dl class="row mb-4">
+            <dt class="col-sm-5">Nombre</dt>
+            <dd class="col-sm-7">@Model.NombreCompleto</dd>
+            <dt class="col-sm-5">Correo</dt>
+            <dd class="col-sm-7">@Model.Email</dd>
+            <dt class="col-sm-5">Rol</dt>
+            <dd class="col-sm-7"><span class="badge text-bg-secondary">@Model.Rol</span></dd>
+            <dt class="col-sm-5">Registrado el</dt>
+            <dd class="col-sm-7">@Model.FechaRegistroUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        </dl>
+        <a class="btn btn-primary" asp-action="CambiarContrasena">Cambiar contraseña</a>
+    </div>
+</div>
