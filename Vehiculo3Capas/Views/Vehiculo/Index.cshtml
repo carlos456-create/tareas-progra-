@@ -1,0 +1,45 @@
+@model Vehiculo
+@{
+    ViewData["Title"] = "Vehículos";
+    var lista = ViewBag.Lista as List<Vehiculo> ?? new List<Vehiculo>();
+}
+
+<h2>Vehículos</h2>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success">@mensaje</div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <partial name="Formulario" model="Model" />
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-striped">
+            <thead>
+                <tr><th>Placa</th><th>Marca</th><th>Modelo</th><th>Año</th><th>Kilometraje</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var v in lista)
+                {
+                    <tr>
+                        <td>@v.Placa</td>
+                        <td>@v.Marca</td>
+                        <td>@v.Modelo</td>
+                        <td>@v.Anio</td>
+                        <td>@v.Kilometraje.ToString("N0") km</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-primary" asp-action="Index" asp-route-idEditar="@v.Id">Editar</a>
+                            <form asp-action="Eliminar" asp-route-id="@v.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('¿Eliminar este vehículo?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

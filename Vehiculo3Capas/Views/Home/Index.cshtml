@@ -1,0 +1,131 @@
+﻿@model Vehiculo3CapasBM.Models.Vehiculo
+@using Vehiculo3CapasBM.Models
+
+@{
+    ViewData["Title"] = "Mi primer sistema Web en .NET";
+    Layout = null;
+    var lista = ViewBag.Lista as List<Vehiculo> ?? new List<Vehiculo>();
+    bool editando = Model.Id > 0;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Taller Mecanico</title>
+        <link rel="stylesheet" href="~/css/styles.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Taller Mecanico -  Registro de Vehiculo</h1>
+        </header>
+        <main>
+            <section class="tarjeta">
+                <h2>@(editando ? "Editar vehiculo" : "Registrar Vehiculo")</h2>
+                <p>
+                    <small>Hola Mundo</small>
+                </p>
+            @if(TempData["Mensaje"] is string mensaje)
+                {
+                    <div class="mensaje">@mensaje</div>
+                }
+                @if (!ViewData.ModelState.IsValid)
+                {
+                   <div class="errores">@Html.ValidationSummary(false)</div>
+                }
+                <form method="post" action="@Url.Action("Guardar","Vehiculo")">
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                    @Html.AntiForgeryToken()
+                   <div class="campos">
+                       <label for="placa">Placa</label>
+                       <input id="placa" name="placa" value="@Model.Placa" placeholder="PBA-1234"
+                       required maxlength="10" />
+
+                       <div>
+                            <label for="marca">Marca</label>
+                            <input id="marca" name="marca" value="@Model.Marca"
+                                   placeholder="Toyota" required />
+                       </div>
+                       <div>
+                            <label for="modelo">Modelo</label>
+                            <input id="modelo" name="modelo" value="@Model.Modelo"
+                                   placeholder="Yaris" required />
+                       </div>
+                       <div>
+                            <label for="anio">Año</label>
+                            <input id="anio" name="anio" type="number" value="@Model.Anio"
+                                   min="1900" max="2100" required />
+                       </div>
+                       <div>
+                            <label for="kilometraje">Kilometraje</label>
+                            <input id="kilometraje" name="kilometraje" type="number" value="@Model.Kilometraje"
+                                   min="0" max="9999999" required />
+                       </div>
+                   </div>
+                   <div class="acciones">
+                        <button type="submit">
+                            @(editando ? "Guardar cambios" : "Registar Vehiculo")
+                        </button>
+                        @if (editando)
+                            {
+                                <a class="boton" href="@Url.Action("Index", "Vehiculo")">Cancelar</a>
+                            }
+                        </div>
+                </form>
+            </section>
+            <section class="tarjeta">
+                <h2>Vehiculos Registrados (@lista.Count)</h2>
+                <div class="tabla">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Placa</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Año</th>
+                                <th>Kilometraje</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                @foreach (var v in lista)
+                            {
+                                <tr>
+                                    <td>@v.Id</td>
+                                    <td>@v.Placa</td>
+                                    <td>@v.Marca</td>
+                                    <td>@v.Modelo</td>
+                                    <td>@v.Anio</td>
+                                    <td>@v.Kilometraje</td>
+                                    <td>
+                                        <a class="boton editar" href="@Url.Action("Index","Vehiculo", new {idEditar = v.Id})">Editar</a>
+                                        <form class="enlinea" method="post" action="@Url.Action("Eliminar","Vehiculo")" 
+                                            onsubmit="return confirm('Desea eliminar el vehiculo?')">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="v.Id"/>
+                                            <button class="eliminar" type="submit">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                            @if(lista.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="7">
+                                        Todavia no hay vehiculos registrados.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div></div>
+            </section>
+        </main>
+        <footer>
+            Empresa mecanicaABC - 2026 .&copy;
+        </footer>
+    </body>
+</html>

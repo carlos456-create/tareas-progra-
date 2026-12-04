@@ -1,0 +1,40 @@
+@model Vehiculo
+
+<h4>@(Model.Id == 0 ? "Nuevo vehículo" : "Editar vehículo")</h4>
+
+<form asp-action="Guardar" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Placa" class="form-label"></label>
+        <input asp-for="Placa" class="form-control" />
+        <span asp-validation-for="Placa" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Marca" class="form-label"></label>
+        <input asp-for="Marca" class="form-control" />
+        <span asp-validation-for="Marca" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Modelo" class="form-label"></label>
+        <input asp-for="Modelo" class="form-control" />
+        <span asp-validation-for="Modelo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Anio" class="form-label"></label>
+        <input asp-for="Anio" class="form-control" />
+        <span asp-validation-for="Anio" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Kilometraje" class="form-label"></label>
+        <input asp-for="Kilometraje" class="form-control" />
+        <span asp-validation-for="Kilometraje" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    @if (Model.Id != 0)
+    {
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    }
+</form>
